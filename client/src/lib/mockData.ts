@@ -1,106 +1,105 @@
 import type { Product } from "@shared/schema";
 
-import heroImage from "@assets/generated_images/Hero_lifestyle_mug_scene_3c4436b1.png";
-import footballCategory from "@assets/generated_images/Football_teams_category_2e4f191c.png";
-import relationshipsCategory from "@assets/generated_images/Relationships_category_74ac20f7.png";
-import charactersCategory from "@assets/generated_images/Characters_and_celebrations_category_597f2cd6.png";
-import loveMug from "@assets/generated_images/Love_quote_mug_product_d58f202f.png";
-import footballMug from "@assets/generated_images/Football_team_mug_product_05f6ad22.png";
-import birthdayMug from "@assets/generated_images/Birthday_celebration_mug_product_5d5f1a80.png";
-import characterMug from "@assets/generated_images/Character_mug_product_053b3660.png";
+import stitchMug1 from "@assets/WhatsApp Image 2025-11-10 at 11.25.04 AM (2)_1762784761333.jpeg";
+import footballMug1 from "@assets/WhatsApp Image 2025-11-10 at 11.25.04 AM (1)_1762784761334.jpeg";
+import footballMug2 from "@assets/WhatsApp Image 2025-11-10 at 11.25.04 AM_1762784761335.jpeg";
+import birthdayMug1 from "@assets/WhatsApp Image 2025-11-10 at 11.25.03 AM (3)_1762784761335.jpeg";
+import birthdayMug2 from "@assets/WhatsApp Image 2025-11-10 at 11.25.03 AM (2)_1762784761336.jpeg";
+import stitchMug2 from "@assets/WhatsApp Image 2025-11-10 at 11.25.03 AM (1)_1762784761336.jpeg";
+import loveMug1 from "@assets/WhatsApp Image 2025-11-10 at 11.25.03 AM_1762784761336.jpeg";
 
-export const heroImageSrc = heroImage;
+export const heroImageSrc = stitchMug2;
 
 export const categories = [
   {
-    id: "football",
-    name: "Times de Futebol",
-    image: footballCategory,
-    description: "Canecas com seus times favoritos",
+    id: "characters",
+    name: "Personagens",
+    image: stitchMug1,
+    description: "Seus personagens favoritos",
   },
   {
     id: "relationships",
-    name: "Relacionamentos",
-    image: relationshipsCategory,
+    name: "Amor",
+    image: loveMug1,
     description: "Presentes românticos e especiais",
   },
   {
     id: "celebrations",
-    name: "Comemorações",
-    image: charactersCategory,
+    name: "Aniversários",
+    image: birthdayMug1,
     description: "Para datas especiais e festas",
   },
   {
-    id: "characters",
-    name: "Personagens",
-    image: charactersCategory,
-    description: "Seus personagens favoritos",
+    id: "football",
+    name: "Times de Futebol",
+    image: footballMug1,
+    description: "Canecas com seus times favoritos",
   },
 ];
 
 export const mockProducts: Product[] = [
   {
     id: "1",
-    name: "Caneca Love Forever",
-    description: "Caneca romântica perfeita para presentear quem você ama. Design exclusivo com coração e mensagem especial.",
-    price: "49.90",
-    category: "relationships",
-    image: loveMug,
+    name: "Caneca Stitch - We Love",
+    description: "Caneca fofa do Stitch perfeita para os fãs! Design exclusivo e colorido com o personagem mais amado.",
+    price: "45.90",
+    category: "characters",
+    image: stitchMug1,
   },
   {
     id: "2",
-    name: "Caneca Time do Coração",
-    description: "Mostre seu amor pelo time com esta caneca exclusiva. Cores vibrantes e logo oficial.",
-    price: "54.90",
-    category: "football",
-    image: footballMug,
+    name: "Caneca Te Quero Pra Vida Toda",
+    description: "Caneca romântica com Stitch e mensagem de amor. Presente perfeito para demonstrar carinho.",
+    price: "45.90",
+    category: "relationships",
+    image: loveMug1,
   },
   {
     id: "3",
-    name: "Caneca Aniversário Especial",
-    description: "Comemore com estilo! Caneca festiva perfeita para celebrar momentos especiais.",
-    price: "44.90",
+    name: "Caneca Feliz Aniversário",
+    description: "Celebre com estilo! Caneca delicada em tons de rosa com design festivo e cupcake.",
+    price: "42.90",
     category: "celebrations",
-    image: birthdayMug,
+    image: birthdayMug2,
   },
   {
     id: "4",
-    name: "Caneca Super Herói",
-    description: "Para os fãs de super heróis! Design moderno e cores vibrantes.",
-    price: "52.90",
-    category: "characters",
-    image: characterMug,
+    name: "Caneca Flamengo - Quando Ganha",
+    description: "Para torcedores apaixonados! Caneca divertida do Flamengo com design exclusivo.",
+    price: "47.90",
+    category: "football",
+    image: footballMug1,
   },
   {
     id: "5",
-    name: "Caneca Dia dos Namorados",
-    description: "Surpreenda seu amor com esta caneca romântica exclusiva.",
-    price: "49.90",
+    name: "Caneca Stitch Casal Rosa e Azul",
+    description: "Conjunto romântico com Stitch e Angel. Perfeito para casais apaixonados!",
+    price: "45.90",
     category: "relationships",
-    image: loveMug,
+    image: stitchMug2,
   },
   {
     id: "6",
-    name: "Caneca Campeão",
-    description: "Para os verdadeiros campeões! Caneca com design esportivo.",
-    price: "54.90",
+    name: "Caneca Corinthians - Quando Perde",
+    description: "Caneca engraçada do Corinthians. Presente divertido para os corintianos de coração!",
+    price: "47.90",
     category: "football",
-    image: footballMug,
+    image: footballMug2,
   },
   {
     id: "7",
-    name: "Caneca Festa Infantil",
-    description: "Alegre e colorida, perfeita para festas e celebrações infantis.",
-    price: "44.90",
+    name: "Caneca Repetiu Repetiu",
+    description: "Design fofo de aniversário com tons pastéis e detalhes delicados.",
+    price: "42.90",
     category: "celebrations",
-    image: birthdayMug,
+    image: birthdayMug1,
   },
   {
     id: "8",
-    name: "Caneca Aventura",
-    description: "Para os aventureiros de plantão! Design inspirado em personagens clássicos.",
-    price: "52.90",
+    name: "Caneca Stitch Wink",
+    description: "Stitch piscando de forma super fofa! Design exclusivo e cores vibrantes.",
+    price: "45.90",
     category: "characters",
-    image: characterMug,
+    image: stitchMug1,
   },
 ];
