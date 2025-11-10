@@ -1,0 +1,166 @@
+import { useState } from "react";
+import { Link } from "wouter";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Trash2, Minus, Plus, ShoppingBag } from "lucide-react";
+import { mockProducts } from "@/lib/mockData";
+import type { CartItem } from "@shared/schema";
+
+export default function CartPage() {
+  const [cartItems, setCartItems] = useState<CartItem[]>([
+    { product: mockProducts[0], quantity: 2 },
+    { product: mockProducts[1], quantity: 1 },
+  ]);
+
+  const updateQuantity = (productId: string, delta: number) => {
+    setCartItems((items) =>
+      items
+        .map((item) =>
+          item.product.id === productId
+            ? { ...item, quantity: Math.max(0, item.quantity + delta) }
+            : item
+        )
+        .filter((item) => item.quantity > 0)
+    );
+  };
+
+  const removeItem = (productId: string) => {
+    setCartItems((items) => items.filter((item) => item.product.id !== productId));
+  };
+
+  const subtotal = cartItems.reduce(
+    (sum, item) => sum + parseFloat(item.product.price) * item.quantity,
+    0
+  );
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navbar cartItemCount={cartItems.reduce((sum, item) => sum + item.quantity, 0)} />
+      <main className="flex-1 py-8 md:py-12">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <h1 className="text-3xl md:text-4xl font-heading font-bold mb-8">
+            Carrinho de Compras
+          </h1>
+
+          {cartItems.length === 0 ? (
+            <Card className="p-12 text-center">
+              <ShoppingBag className="h-16 w-16 mx-auto mb-4 text-muted-foreground" />
+              <h2 className="text-xl font-heading font-semibold mb-2">
+                Seu carrinho está vazio
+              </h2>
+              <p className="text-muted-foreground mb-6">
+                Adicione produtos para começar suas compras
+              </p>
+              <Link href="/catalogo">
+                <a>
+                  <Button>Ver Catálogo</Button>
+                </a>
+              </Link>
+            </Card>
+          ) : (
+            <div className="grid md:grid-cols-3 gap-8">
+              <div className="md:col-span-2 space-y-4">
+                {cartItems.map((item) => (
+                  <Card key={item.product.id} className="p-4">
+                    <div className="flex gap-4">
+                      <img
+                        src={item.product.image}
+                        alt={item.product.name}
+                        className="w-24 h-24 object-cover rounded-md bg-muted"
+                        data-testid={`img-cart-${item.product.id}`}
+                      />
+
+                      <div className="flex-1">
+                        <h3 className="font-heading font-semibold text-lg mb-1" data-testid={`text-cart-name-${item.product.id}`}>
+                          {item.product.name}
+                        </h3>
+                        <p className="text-primary font-bold mb-3" data-testid={`text-cart-price-${item.product.id}`}>
+                          R$ {item.product.price}
+                        </p>
+
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <Button
+                              variant="outline"
+                              size="icon"
+                              className="h-8 w-8"
+                              onClick={() => updateQuantity(item.product.id, -1)}
+                              data-testid={`button-decrease-${item.product.id}`}
+                            >
+                              <Minus className="h-3 w-3" />
+                            </Button>
+                            <span className="font-semibold w-8 text-center" data-testid={`text-quantity-${item.product.id}`}>
+                              {item.quantity}
+                            </span>
+                            <Button
+                              variant="outline"
+                              size="icon"
+                              className="h-8 w-8"
+                              onClick={() => updateQuantity(item.product.id, 1)}
+                              data-testid={`button-increase-${item.product.id}`}
+                            >
+                              <Plus className="h-3 w-3" />
+                            </Button>
+                          </div>
+
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => removeItem(item.product.id)}
+                            data-testid={`button-remove-${item.product.id}`}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+
+              <div>
+                <Card className="p-6 sticky top-20">
+                  <h2 className="font-heading font-semibold text-xl mb-4">Resumo do Pedido</h2>
+
+                  <div className="space-y-3 mb-6">
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Subtotal</span>
+                      <span className="font-semibold" data-testid="text-subtotal">
+                        R$ {subtotal.toFixed(2)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Frete</span>
+                      <span className="font-semibold text-primary">Grátis</span>
+                    </div>
+                    <div className="border-t pt-3 flex justify-between">
+                      <span className="font-heading font-semibold text-lg">Total</span>
+                      <span className="font-heading font-bold text-xl text-primary" data-testid="text-total">
+                        R$ {subtotal.toFixed(2)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <Button className="w-full rounded-full" size="lg" data-testid="button-checkout">
+                    Finalizar Compra
+                  </Button>
+
+                  <Link href="/catalogo">
+                    <a>
+                      <Button variant="outline" className="w-full mt-2" data-testid="button-continue-shopping">
+                        Continuar Comprando
+                      </Button>
+                    </a>
+                  </Link>
+                </Card>
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
