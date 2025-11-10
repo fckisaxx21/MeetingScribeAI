@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { ShoppingCart, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import logoImage from "@assets/WhatsApp Image 2025-11-10 at 10.56.11 AM_1762785016954.jpeg";
 
 export default function Navbar({ cartItemCount = 0 }: { cartItemCount?: number }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -19,7 +20,12 @@ export default function Navbar({ cartItemCount = 0 }: { cartItemCount?: number }
         <div className="flex items-center justify-between h-16">
           <Link href="/">
             <a className="flex items-center gap-2 hover-elevate px-3 py-2 rounded-md" data-testid="link-home">
-              <span className="text-xl md:text-2xl font-heading font-bold text-primary">
+              <img 
+                src={logoImage} 
+                alt="L'Essence Du Mug" 
+                className="h-12 w-12 object-contain"
+              />
+              <span className="text-xl md:text-2xl font-heading font-bold text-primary hidden sm:inline">
                 L'Essence Du Mug
               </span>
             </a>

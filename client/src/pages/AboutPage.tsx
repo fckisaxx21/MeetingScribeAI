@@ -60,7 +60,7 @@ export default function AboutPage() {
             </Card>
           </div>
 
-          <Card className="p-8 bg-muted/30">
+          <Card className="p-8 bg-accent/30">
             <h2 className="font-heading font-semibold text-2xl mb-4">Por Que Escolher a L'Essence Du Mug?</h2>
             <ul className="space-y-3">
               <li className="flex items-start gap-3">

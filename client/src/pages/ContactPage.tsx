@@ -139,7 +139,7 @@ export default function ContactPage() {
                 </div>
               </Card>
 
-              <Card className="p-6 bg-muted/30">
+              <Card className="p-6 bg-accent/30">
                 <h3 className="font-semibold mb-3">Horário de Atendimento</h3>
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <div className="flex justify-between">

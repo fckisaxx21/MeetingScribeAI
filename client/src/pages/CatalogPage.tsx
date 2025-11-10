@@ -34,7 +34,7 @@ export default function CatalogPage() {
     <div className="min-h-screen flex flex-col">
       <Navbar cartItemCount={cartCount} />
       <main className="flex-1">
-        <div className="bg-muted/30 py-8 md:py-12">
+        <div className="bg-accent/40 py-8 md:py-12">
           <div className="max-w-7xl mx-auto px-4 md:px-8">
             <h1 className="text-3xl md:text-4xl font-heading font-bold mb-6">
               Catálogo de Produtos
