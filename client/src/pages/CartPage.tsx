@@ -57,7 +57,8 @@ export default function CartPage() {
       });
 
       if (!response.ok) {
-        throw new Error("Erro ao iniciar checkout");
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Erro ao iniciar checkout");
       }
 
       const data = await response.json();
@@ -67,15 +68,24 @@ export default function CartPage() {
       }
 
       const { sessionId } = data;
-      const stripe = await loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+      const stripePublicKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY;
+      
+      if (!stripePublicKey) {
+        throw new Error("Chave pública do Stripe não configurada");
+      }
+
+      const stripe = await loadStripe(stripePublicKey);
 
       if (!stripe) {
         throw new Error("Falha ao carregar Stripe");
       }
 
-      const result = await (stripe.redirectToCheckout as any)({ sessionId });
-      if (result?.error) {
-        throw new Error(result.error.message);
+      const stripe2 = stripe as any;
+      if (typeof stripe2.redirectToCheckout === 'function') {
+        const result = await stripe2.redirectToCheckout({ sessionId });
+        if (result?.error) {
+          throw new Error(result.error.message);
+        }
       }
     } catch (error: any) {
       console.error("Checkout error:", error);

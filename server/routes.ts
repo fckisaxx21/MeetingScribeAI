@@ -1,12 +1,8 @@
 import type { Express } from "express";
-import { createServer, type Server } from "http";
-import { storage } from "./storage";
-import Stripe from "stripe";
-import { z } from "zod";
+import { createServer } from "http";
+import { stripeService } from "./stripeService";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
-
-export async function registerRoutes(app: Express): Promise<Server> {
+export async function registerRoutes(app: Express) {
   // Stripe checkout endpoint
   app.post("/api/checkout", async (req, res) => {
     try {
@@ -16,25 +12,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Items are required" });
       }
 
-      const lineItems = items.map((item: any) => ({
-        price_data: {
-          currency: "brl",
-          product_data: {
-            name: item.name,
-            images: [item.image],
-          },
-          unit_amount: Math.round(parseFloat(item.price) * 100),
-        },
-        quantity: item.quantity,
-      }));
+      const successUrl = `${req.protocol}://${req.get('host')}/sucesso`;
+      const cancelUrl = `${req.protocol}://${req.get('host')}/carrinho`;
 
-      const session = await stripe.checkout.sessions.create({
-        payment_method_types: ["card"],
-        line_items: lineItems,
-        mode: "payment",
-        success_url: `${process.env.VITE_SITE_URL || "http://localhost:5000"}/sucesso`,
-        cancel_url: `${process.env.VITE_SITE_URL || "http://localhost:5000"}/carrinho`,
-      });
+      const session = await stripeService.createCheckoutSession(items, successUrl, cancelUrl);
 
       res.json({ sessionId: session.id });
     } catch (error: any) {
@@ -43,7 +24,5 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  const httpServer = createServer(app);
-
-  return httpServer;
+  return createServer(app);
 }

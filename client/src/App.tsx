@@ -10,6 +10,7 @@ import ProductDetailPage from "@/pages/ProductDetailPage";
 import CartPage from "@/pages/CartPage";
 import AboutPage from "@/pages/AboutPage";
 import ContactPage from "@/pages/ContactPage";
+import SuccessPage from "@/pages/SuccessPage";
 
 function Router() {
   return (
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/carrinho" component={CartPage} />
       <Route path="/sobre" component={AboutPage} />
       <Route path="/contato" component={ContactPage} />
+      <Route path="/sucesso" component={SuccessPage} />
       <Route component={NotFound} />
     </Switch>
   );
