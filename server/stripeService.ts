@@ -1,7 +1,7 @@
 import { getUncachableStripeClient } from './stripeClient';
 
 export class StripeService {
-  async createCheckoutSession(items: any[], successUrl: string, cancelUrl: string) {
+  async createCheckoutSession(items: any[], successUrl: string, cancelUrl: string, paymentMethod: 'card' | 'pix' = 'card') {
     const stripe = await getUncachableStripeClient();
     
     const lineItems = items.map((item) => ({
@@ -15,12 +15,15 @@ export class StripeService {
       quantity: item.quantity,
     }));
 
+    const paymentMethodTypes = paymentMethod === 'pix' ? ['klarna'] : ['card'];
+
     const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card'],
+      payment_method_types: paymentMethodTypes,
       line_items: lineItems,
       mode: 'payment',
       success_url: successUrl,
       cancel_url: cancelUrl,
+      locale: 'pt-BR',
     });
     
     return session;
