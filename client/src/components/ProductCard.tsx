@@ -14,7 +14,7 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
     <Card className="overflow-hidden hover-elevate active-elevate-2 group">
       <Link href={`/produto/${product.id}`}>
         <a data-testid={`link-product-${product.id}`}>
-          <div className="aspect-square overflow-hidden bg-muted">
+          <div className="aspect-square overflow-hidden bg-white">
             <img
               src={product.image}
               alt={product.name}
