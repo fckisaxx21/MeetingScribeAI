@@ -60,16 +60,22 @@ export default function CartPage() {
         throw new Error("Erro ao iniciar checkout");
       }
 
-      const { sessionId } = await response.json();
+      const data = await response.json();
+      
+      if (data.error) {
+        throw new Error(data.error);
+      }
+
+      const { sessionId } = data;
       const stripe = await loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 
       if (!stripe) {
         throw new Error("Falha ao carregar Stripe");
       }
 
-      const { error } = await stripe.redirectToCheckout({ sessionId });
-      if (error) {
-        throw error;
+      const result = await (stripe.redirectToCheckout as any)({ sessionId });
+      if (result?.error) {
+        throw new Error(result.error.message);
       }
     } catch (error: any) {
       console.error("Checkout error:", error);
