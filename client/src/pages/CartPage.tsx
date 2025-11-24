@@ -4,15 +4,19 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Trash2, Minus, Plus, ShoppingBag } from "lucide-react";
+import { Trash2, Minus, Plus, ShoppingBag, Loader } from "lucide-react";
 import { mockProducts } from "@/lib/mockData";
 import type { CartItem } from "@shared/schema";
+import { loadStripe } from "@stripe/stripe-js";
+import { useToast } from "@/hooks/use-toast";
 
 export default function CartPage() {
   const [cartItems, setCartItems] = useState<CartItem[]>([
     { product: mockProducts[0], quantity: 2 },
     { product: mockProducts[1], quantity: 1 },
   ]);
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const { toast } = useToast();
 
   const updateQuantity = (productId: string, delta: number) => {
     setCartItems((items) =>
@@ -34,6 +38,46 @@ export default function CartPage() {
     (sum, item) => sum + parseFloat(item.product.price) * item.quantity,
     0
   );
+
+  const handleCheckout = async () => {
+    try {
+      setIsCheckingOut(true);
+
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: cartItems.map((item) => ({
+            name: item.product.name,
+            price: item.product.price,
+            image: item.product.image,
+            quantity: item.quantity,
+          })),
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Erro ao iniciar checkout");
+      }
+
+      const { sessionId } = await response.json();
+      const stripe = await loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+
+      if (!stripe) {
+        throw new Error("Falha ao carregar Stripe");
+      }
+
+      await stripe.redirectToCheckout({ sessionId });
+    } catch (error: any) {
+      console.error("Checkout error:", error);
+      toast({
+        title: "Erro",
+        description: error.message || "Erro ao processar o pagamento",
+        variant: "destructive",
+      });
+      setIsCheckingOut(false);
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -143,8 +187,21 @@ export default function CartPage() {
                     </div>
                   </div>
 
-                  <Button className="w-full rounded-full" size="lg" data-testid="button-checkout">
-                    Finalizar Compra
+                  <Button 
+                    className="w-full rounded-full" 
+                    size="lg" 
+                    data-testid="button-checkout"
+                    onClick={handleCheckout}
+                    disabled={isCheckingOut}
+                  >
+                    {isCheckingOut ? (
+                      <>
+                        <Loader className="h-4 w-4 mr-2 animate-spin" />
+                        Processando...
+                      </>
+                    ) : (
+                      "Finalizar Compra"
+                    )}
                   </Button>
 
                   <Link href="/catalogo">
