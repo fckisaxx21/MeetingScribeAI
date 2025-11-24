@@ -6,15 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [adminToken, setAdminToken] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isRegistering, setIsRegistering] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
   const { toast } = useToast();
   const [, setLocation] = useLocation();
 
@@ -25,7 +24,7 @@ export default function LoginPage() {
     try {
       const endpoint = isRegistering ? "/api/auth/register" : "/api/auth/login";
       const body = isRegistering 
-        ? { email, password, isAdmin }
+        ? { email, password, adminToken }
         : { email, password };
       
       const response = await fetch(endpoint, {
@@ -66,7 +65,7 @@ export default function LoginPage() {
   const handleReset = () => {
     setEmail("");
     setPassword("");
-    setIsAdmin(false);
+    setAdminToken("");
   };
 
   const handleToggleMode = () => {
@@ -85,7 +84,7 @@ export default function LoginPage() {
             </h1>
             {isRegistering && (
               <p className="text-sm text-muted-foreground text-center mb-6">
-                Marque a opção abaixo se você é vendedora
+                Deixe o token em branco para criar conta de cliente
               </p>
             )}
 
@@ -117,16 +116,16 @@ export default function LoginPage() {
               </div>
 
               {isRegistering && (
-                <div className="flex items-center space-x-2 p-3 bg-primary/5 rounded-lg border border-primary/10">
-                  <Checkbox
-                    id="isAdmin"
-                    checked={isAdmin}
-                    onCheckedChange={(checked) => setIsAdmin(checked as boolean)}
-                    data-testid="checkbox-admin"
+                <div>
+                  <Label htmlFor="adminToken">Token de Vendedora (Opcional)</Label>
+                  <Input
+                    id="adminToken"
+                    type="password"
+                    value={adminToken}
+                    onChange={(e) => setAdminToken(e.target.value)}
+                    placeholder="Deixe em branco se for cliente"
+                    data-testid="input-admin-token"
                   />
-                  <Label htmlFor="isAdmin" className="cursor-pointer mb-0">
-                    Sou vendedora (acesso ao painel de vendas)
-                  </Label>
                 </div>
               )}
 
@@ -170,7 +169,7 @@ export default function LoginPage() {
           {isRegistering && (
             <Card className="mt-4 p-4 bg-accent/5">
               <p className="text-xs text-muted-foreground">
-                <strong>💡 Dica:</strong> Se você é a dona da loja, marque a opção "Sou vendedora" ao criar a conta. Depois de fazer login, você terá acesso ao painel de vendas onde pode acompanhar todos os pedidos e receber notificações.
+                <strong>💡 Dica para Vendedora:</strong> Se você é a dona da loja, insira o token de vendedora ao criar a conta. Com o token correto, você terá acesso ao painel de vendas e poderá acompanhar todos os pedidos.
               </p>
             </Card>
           )}

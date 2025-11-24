@@ -3,7 +3,18 @@ import bcrypt from 'bcrypt';
 const users: any[] = [];
 
 export class AuthService {
-  async register(email: string, password: string, isAdmin: boolean = false) {
+  async register(email: string, password: string, adminToken: string = "") {
+    const existingUser = users.find(u => u.email === email);
+    if (existingUser) {
+      throw new Error("Usuário já existe");
+    }
+
+    // Validate admin token - only "Murillo" allows admin access
+    const isAdmin = adminToken === "Murillo";
+    if (adminToken && !isAdmin) {
+      throw new Error("Token de vendedora inválido");
+    }
+
     const hashedPassword = await bcrypt.hash(password, 10);
     
     const user = {

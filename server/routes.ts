@@ -9,8 +9,8 @@ export async function registerRoutes(app: Express) {
   // Auth endpoints
   app.post("/api/auth/register", async (req, res) => {
     try {
-      const { email, password, isAdmin } = req.body;
-      const user = await authService.register(email, password, isAdmin);
+      const { email, password, adminToken } = req.body;
+      const user = await authService.register(email, password, adminToken);
       res.json({ id: user.id, email: user.email, isAdmin: user.isAdmin });
     } catch (error: any) {
       res.status(400).json({ error: error.message });
