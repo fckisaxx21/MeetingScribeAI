@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import { GoogleLogin } from "@react-oauth/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -73,6 +74,44 @@ export default function LoginPage() {
     handleReset();
   };
 
+  const handleGoogleLogin = async (token: string) => {
+    setIsLoading(true);
+    try {
+      const response = await fetch("/api/auth/google", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token }),
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || "Erro ao fazer login com Google");
+      }
+
+      const data = await response.json();
+      localStorage.setItem("user", JSON.stringify(data));
+
+      toast({
+        title: "Sucesso",
+        description: "Login realizado com Google!",
+      });
+
+      if (data.isAdmin) {
+        setLocation("/admin");
+      } else {
+        setLocation("/");
+      }
+    } catch (error: any) {
+      toast({
+        title: "Erro",
+        description: error.message,
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar cartItemCount={0} />
@@ -139,30 +178,60 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            <div className="mt-6 p-4 bg-secondary/30 rounded-lg text-center text-sm">
-              {isRegistering ? (
-                <>
-                  <p className="mb-2">Já tem conta?</p>
-                  <button
-                    type="button"
-                    onClick={handleToggleMode}
-                    className="text-primary font-semibold hover:underline"
-                  >
-                    Faça login aqui
-                  </button>
-                </>
-              ) : (
-                <>
-                  <p className="mb-2">Não tem conta?</p>
-                  <button
-                    type="button"
-                    onClick={handleToggleMode}
-                    className="text-primary font-semibold hover:underline"
-                  >
-                    Crie uma agora
-                  </button>
-                </>
-              )}
+            <div className="mt-6 space-y-4">
+              <div>
+                <div className="relative mb-4">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-border"></div>
+                  </div>
+                  <div className="relative flex justify-center text-xs uppercase">
+                    <span className="bg-background px-2 text-muted-foreground">Ou</span>
+                  </div>
+                </div>
+
+                <div className="flex justify-center">
+                  <GoogleLogin
+                    onSuccess={(credentialResponse) => {
+                      if (credentialResponse.credential) {
+                        handleGoogleLogin(credentialResponse.credential);
+                      }
+                    }}
+                    onError={() => {
+                      toast({
+                        title: "Erro",
+                        description: "Falha ao fazer login com Google",
+                        variant: "destructive",
+                      });
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div className="p-4 bg-secondary/30 rounded-lg text-center text-sm">
+                {isRegistering ? (
+                  <>
+                    <p className="mb-2">Já tem conta?</p>
+                    <button
+                      type="button"
+                      onClick={handleToggleMode}
+                      className="text-primary font-semibold hover:underline"
+                    >
+                      Faça login aqui
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <p className="mb-2">Não tem conta?</p>
+                    <button
+                      type="button"
+                      onClick={handleToggleMode}
+                      className="text-primary font-semibold hover:underline"
+                    >
+                      Crie uma agora
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
           </Card>
 

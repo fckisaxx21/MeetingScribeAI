@@ -47,6 +47,22 @@ export class AuthService {
   async getUserById(id: string) {
     return users.find(u => u.id === id);
   }
+
+  async loginWithGoogle(email: string) {
+    let user = users.find(u => u.email === email);
+    
+    if (!user) {
+      user = {
+        id: Date.now().toString(),
+        email,
+        password: '', // OAuth users don't have passwords
+        isAdmin: false,
+      };
+      users.push(user);
+    }
+
+    return user;
+  }
 }
 
 export const authService = new AuthService();

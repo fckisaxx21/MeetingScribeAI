@@ -4,8 +4,12 @@ import { stripeService } from "./stripeService";
 import { mercadopagoService } from "./mercadopagoService";
 import { emailService } from "./emailService";
 import { authService } from "./authService";
+import { OAuth2Client } from "google-auth-library";
 
 export async function registerRoutes(app: Express) {
+  // Google OAuth client
+  const googleClient = new OAuth2Client(process.env.VITE_GOOGLE_CLIENT_ID);
+
   // Auth endpoints
   app.post("/api/auth/register", async (req, res) => {
     try {
@@ -24,6 +28,27 @@ export async function registerRoutes(app: Express) {
       res.json({ id: user.id, email: user.email, isAdmin: user.isAdmin });
     } catch (error: any) {
       res.status(401).json({ error: error.message });
+    }
+  });
+
+  app.post("/api/auth/google", async (req, res) => {
+    try {
+      const { token } = req.body;
+      const ticket = await googleClient.verifyIdToken({
+        idToken: token,
+        audience: process.env.VITE_GOOGLE_CLIENT_ID,
+      });
+
+      const payload = ticket.getPayload();
+      if (!payload || !payload.email) {
+        return res.status(400).json({ error: "Invalid Google token" });
+      }
+
+      const user = await authService.loginWithGoogle(payload.email);
+      res.json({ id: user.id, email: user.email, isAdmin: user.isAdmin });
+    } catch (error: any) {
+      console.error("Google auth error:", error);
+      res.status(401).json({ error: "Failed to authenticate with Google" });
     }
   });
 
