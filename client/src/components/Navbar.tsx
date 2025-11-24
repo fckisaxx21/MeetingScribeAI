@@ -19,16 +19,18 @@ export default function Navbar({ cartItemCount = 0 }: { cartItemCount?: number }
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/">
-            <a className="flex items-center gap-2 hover-elevate px-3 py-2 rounded-md" data-testid="link-home">
-              <img 
-                src={logoImage} 
-                alt="L'Essence Du Mug" 
-                className="h-12 w-12 object-contain"
-              />
-              <span className="text-xl md:text-2xl font-heading font-bold text-primary hidden sm:inline">
-                L'Essence Du Mug
-              </span>
-            </a>
+            {(active) => (
+              <div className="flex items-center gap-2 hover-elevate px-3 py-2 rounded-md cursor-pointer" data-testid="link-home">
+                <img 
+                  src={logoImage} 
+                  alt="L'Essence Du Mug" 
+                  className="h-12 w-12 object-contain"
+                />
+                <span className="text-xl md:text-2xl font-heading font-bold text-primary hidden sm:inline">
+                  L'Essence Du Mug
+                </span>
+              </div>
+            )}
           </Link>
 
           <div className="hidden md:flex items-center gap-2">
