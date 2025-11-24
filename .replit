@@ -44,4 +44,4 @@ integrations = ["javascript_mem_db:1.0.0", "javascript_stripe:1.0.0", "stripe:1.
 [userenv]
 
 [userenv.shared]
-VITE_GOOGLE_CLIENT_ID = "123456789-abcdef.apps.googleusercontent.com"
+VITE_GOOGLE_CLIENT_ID = "649685956844-02efd87efpq1a7desha95ssij7ve914s.apps.googleusercontent.com"
