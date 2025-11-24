@@ -9,7 +9,6 @@ export class StripeService {
         currency: 'brl',
         product_data: {
           name: item.name,
-          images: [item.image],
         },
         unit_amount: Math.round(parseFloat(item.price) * 100),
       },

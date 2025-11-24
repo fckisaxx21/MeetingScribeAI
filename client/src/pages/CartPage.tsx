@@ -50,7 +50,6 @@ export default function CartPage() {
           items: cartItems.map((item) => ({
             name: item.product.name,
             price: item.product.price,
-            image: item.product.image,
             quantity: item.quantity,
           })),
         }),
