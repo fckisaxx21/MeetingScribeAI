@@ -1,5 +1,7 @@
 import type { Product } from "@shared/schema";
 
+import elegantMug from "@assets/generated_images/elegant_white_mug_with_pink_design.png";
+import lifestyleScene from "@assets/generated_images/lifestyle_mug_photography_scene.png";
 import stitchMug1 from "@assets/WhatsApp Image 2025-11-10 at 11.25.04 AM (2)_1762784761333.jpeg";
 import footballMug1 from "@assets/WhatsApp Image 2025-11-10 at 11.25.04 AM (1)_1762784761334.jpeg";
 import footballMug2 from "@assets/WhatsApp Image 2025-11-10 at 11.25.04 AM_1762784761335.jpeg";
@@ -8,7 +10,7 @@ import birthdayMug2 from "@assets/WhatsApp Image 2025-11-10 at 11.25.03 AM (2)_1
 import stitchMug2 from "@assets/WhatsApp Image 2025-11-10 at 11.25.03 AM (1)_1762784761336.jpeg";
 import loveMug1 from "@assets/WhatsApp Image 2025-11-10 at 11.25.03 AM_1762784761336.jpeg";
 
-export const heroImageSrc = stitchMug2;
+export const heroImageSrc = lifestyleScene;
 
 export const categories = [
   {
@@ -40,11 +42,11 @@ export const categories = [
 export const mockProducts: Product[] = [
   {
     id: "1",
-    name: "Caneca Stitch - We Love",
-    description: "Caneca fofa do Stitch perfeita para os fãs! Design exclusivo e colorido com o personagem mais amado.",
+    name: "Caneca Personalizada Rosa",
+    description: "Caneca branca elegante com design delicado em tons de rosa. Perfeita para personalizar com seu estilo!",
     price: "45.90",
     category: "characters",
-    image: stitchMug1,
+    image: elegantMug,
   },
   {
     id: "2",
