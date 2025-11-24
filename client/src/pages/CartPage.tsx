@@ -43,7 +43,14 @@ export default function CartPage() {
     try {
       setIsCheckingOut(true);
 
-      const response = await fetch("/api/checkout", {
+      const user = JSON.parse(localStorage.getItem("user") || "{}");
+      const buyerEmail = user.email || prompt("Digite seu email para receber a confirmação:");
+
+      if (!buyerEmail) {
+        throw new Error("Email é necessário para continuar");
+      }
+
+      const response = await fetch("/api/checkout-mercadopago", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -52,6 +59,7 @@ export default function CartPage() {
             price: item.product.price,
             quantity: item.quantity,
           })),
+          buyerEmail,
         }),
       });
 

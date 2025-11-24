@@ -15,10 +15,10 @@ export class StripeService {
       quantity: item.quantity,
     }));
 
-    const paymentMethodTypes = paymentMethod === 'pix' ? ['klarna'] : ['card'];
+    const paymentMethodTypes = paymentMethod === 'pix' ? ['boleto'] : ['card'];
 
     const session = await stripe.checkout.sessions.create({
-      payment_method_types: paymentMethodTypes,
+      payment_method_types: paymentMethodTypes as any,
       line_items: lineItems,
       mode: 'payment',
       success_url: successUrl,
