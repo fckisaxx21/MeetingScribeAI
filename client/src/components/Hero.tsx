@@ -4,9 +4,9 @@ import { heroImageSrc } from "@/lib/mockData";
 
 export default function Hero() {
   return (
-    <section className="relative h-[500px] md:h-[600px] overflow-hidden bg-white">
+    <section className="relative h-[500px] md:h-[600px] overflow-hidden bg-gradient-to-br from-pink-100 via-pink-50 to-pink-100">
       <div
-        className="absolute inset-0 bg-cover bg-center"
+        className="absolute inset-0 bg-cover bg-center opacity-30"
         style={{ backgroundImage: `url(${heroImageSrc})` }}
       >
       </div>
