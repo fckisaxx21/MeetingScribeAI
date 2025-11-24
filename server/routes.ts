@@ -17,7 +17,7 @@ export async function registerRoutes(app: Express) {
 
       const session = await stripeService.createCheckoutSession(items, successUrl, cancelUrl);
 
-      res.json({ sessionId: session.id });
+      res.json({ url: session.url });
     } catch (error: any) {
       console.error("Stripe error:", error);
       res.status(500).json({ error: error.message });

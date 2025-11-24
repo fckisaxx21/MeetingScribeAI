@@ -66,26 +66,11 @@ export default function CartPage() {
         throw new Error(data.error);
       }
 
-      const { sessionId } = data;
-      const stripePublicKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY;
-      
-      if (!stripePublicKey) {
-        throw new Error("Chave pública do Stripe não configurada");
+      if (!data.url) {
+        throw new Error("URL de checkout não recebida");
       }
 
-      const stripe = await loadStripe(stripePublicKey);
-
-      if (!stripe) {
-        throw new Error("Falha ao carregar Stripe");
-      }
-
-      const stripe2 = stripe as any;
-      if (typeof stripe2.redirectToCheckout === 'function') {
-        const result = await stripe2.redirectToCheckout({ sessionId });
-        if (result?.error) {
-          throw new Error(result.error.message);
-        }
-      }
+      window.location.href = data.url;
     } catch (error: any) {
       console.error("Checkout error:", error);
       toast({

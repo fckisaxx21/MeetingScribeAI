@@ -15,13 +15,15 @@ export class StripeService {
       quantity: item.quantity,
     }));
 
-    return await stripe.checkout.sessions.create({
+    const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: lineItems,
       mode: 'payment',
       success_url: successUrl,
       cancel_url: cancelUrl,
     });
+    
+    return session;
   }
 }
 
