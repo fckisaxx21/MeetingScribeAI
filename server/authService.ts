@@ -1,23 +1,24 @@
-import { db } from './db';
-import { users } from '@shared/schema';
-import { eq } from 'drizzle-orm';
 import bcrypt from 'bcrypt';
+
+const users: any[] = [];
 
 export class AuthService {
   async register(email: string, password: string, isAdmin: boolean = false) {
     const hashedPassword = await bcrypt.hash(password, 10);
     
-    const [user] = await db.insert(users).values({
+    const user = {
+      id: Date.now().toString(),
       email,
       password: hashedPassword,
       isAdmin,
-    }).returning();
+    };
     
+    users.push(user);
     return user;
   }
 
   async login(email: string, password: string) {
-    const [user] = await db.select().from(users).where(eq(users.email, email));
+    const user = users.find(u => u.email === email);
     
     if (!user) {
       throw new Error('User not found');
@@ -33,8 +34,7 @@ export class AuthService {
   }
 
   async getUserById(id: string) {
-    const [user] = await db.select().from(users).where(eq(users.id, id));
-    return user;
+    return users.find(u => u.id === id);
   }
 }
 
