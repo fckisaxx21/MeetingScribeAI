@@ -2,7 +2,7 @@ import { Link, useLocation } from "wouter";
 import { ShoppingCart, Menu, X, LogOut, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
-import logoImage from "@assets/WhatsApp Image 2025-11-10 at 11.38.06 AM_1762785528394.jpeg";
+import logoImage from "@assets/WhatsApp Image 2025-11-24 at 11.24.47 AM_1763994367647.jpeg";
 
 export default function Navbar({ cartItemCount = 0 }: { cartItemCount?: number }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
