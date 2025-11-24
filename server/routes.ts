@@ -4,9 +4,7 @@ import { storage } from "./storage";
 import Stripe from "stripe";
 import { z } from "zod";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "", {
-  apiVersion: "2024-11-20",
-});
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Stripe checkout endpoint

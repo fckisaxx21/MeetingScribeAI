@@ -67,7 +67,10 @@ export default function CartPage() {
         throw new Error("Falha ao carregar Stripe");
       }
 
-      await stripe.redirectToCheckout({ sessionId });
+      const { error } = await stripe.redirectToCheckout({ sessionId });
+      if (error) {
+        throw error;
+      }
     } catch (error: any) {
       console.error("Checkout error:", error);
       toast({
@@ -98,9 +101,7 @@ export default function CartPage() {
                 Adicione produtos para começar suas compras
               </p>
               <Link href="/catalogo">
-                <a>
-                  <Button>Ver Catálogo</Button>
-                </a>
+                <Button>Ver Catálogo</Button>
               </Link>
             </Card>
           ) : (
@@ -205,11 +206,9 @@ export default function CartPage() {
                   </Button>
 
                   <Link href="/catalogo">
-                    <a>
-                      <Button variant="outline" className="w-full mt-2" data-testid="button-continue-shopping">
-                        Continuar Comprando
-                      </Button>
-                    </a>
+                    <Button variant="outline" className="w-full mt-2" data-testid="button-continue-shopping">
+                      Continuar Comprando
+                    </Button>
                   </Link>
                 </Card>
               </div>

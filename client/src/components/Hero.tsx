@@ -21,22 +21,19 @@ export default function Hero() {
           </p>
           <div className="flex flex-wrap gap-4">
             <Link href="/catalogo">
-              <a data-testid="button-shop-now">
-                <Button size="lg" className="rounded-full px-8 text-base font-medium shadow-lg">
-                  Ver Catálogo
-                </Button>
-              </a>
+              <Button size="lg" className="rounded-full px-8 text-base font-medium shadow-lg" data-testid="button-shop-now">
+                Ver Catálogo
+              </Button>
             </Link>
             <Link href="/sobre">
-              <a data-testid="button-learn-more">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="rounded-full px-8 text-base font-medium"
-                >
-                  Saiba Mais
-                </Button>
-              </a>
+              <Button
+                variant="outline"
+                size="lg"
+                className="rounded-full px-8 text-base font-medium"
+                data-testid="button-learn-more"
+              >
+                Saiba Mais
+              </Button>
             </Link>
           </div>
         </div>

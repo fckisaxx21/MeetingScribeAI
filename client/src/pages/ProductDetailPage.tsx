@@ -22,9 +22,7 @@ export default function ProductDetailPage() {
           <div className="text-center">
             <h1 className="text-2xl font-heading font-bold mb-4">Produto não encontrado</h1>
             <Link href="/catalogo">
-              <a>
-                <Button>Voltar ao Catálogo</Button>
-              </a>
+              <Button>Voltar ao Catálogo</Button>
             </Link>
           </div>
         </main>
