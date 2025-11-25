@@ -35,10 +35,8 @@ export class MercadoPagoService {
       back_urls: {
         success: `${baseUrl}/sucesso`,
         failure: `${baseUrl}/carrinho`,
-        pending: `${baseUrl}/carrinho`,
       },
-      external_reference: `order-${Date.now()}`,
-      auto_return: 'approved',
+      notification_url: `${baseUrl}/api/mercadopago/webhook`,
     };
 
     try {
