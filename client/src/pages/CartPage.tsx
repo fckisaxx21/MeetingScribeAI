@@ -51,7 +51,7 @@ export default function CartPage() {
         throw new Error("Email é necessário para continuar");
       }
 
-      const response = await fetch("/api/checkout", {
+      const response = await fetch("/api/checkout-mercadopago", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -60,7 +60,8 @@ export default function CartPage() {
             price: item.product.price,
             quantity: item.quantity,
           })),
-          paymentMethod: 'card',
+          buyerEmail,
+          paymentMethod,
         }),
       });
 
@@ -197,10 +198,38 @@ export default function CartPage() {
                     </div>
                   </div>
 
-                  <div className="mb-6 p-3 bg-accent/10 rounded-lg">
-                    <p className="text-sm font-semibold text-foreground mb-2">Método de Pagamento</p>
-                    <p className="text-sm text-muted-foreground">Cartão de Crédito (Stripe)</p>
-                    <p className="text-xs text-muted-foreground">Parcelado em até 12x sem juros</p>
+                  <div className="mb-6 space-y-3">
+                    <p className="text-sm font-semibold text-foreground">Método de Pagamento</p>
+                    <div className="space-y-2">
+                      <label className="flex items-center p-3 border rounded-lg cursor-pointer hover-elevate" data-testid="payment-pix-option">
+                        <input
+                          type="radio"
+                          name="payment"
+                          value="pix"
+                          checked={paymentMethod === 'pix'}
+                          onChange={() => setPaymentMethod('pix')}
+                          className="mr-3"
+                        />
+                        <div className="flex-1">
+                          <p className="font-semibold text-sm">PIX</p>
+                          <p className="text-xs text-muted-foreground">Pagamento instantâneo</p>
+                        </div>
+                      </label>
+                      <label className="flex items-center p-3 border rounded-lg cursor-pointer hover-elevate" data-testid="payment-card-option">
+                        <input
+                          type="radio"
+                          name="payment"
+                          value="card"
+                          checked={paymentMethod === 'card'}
+                          onChange={() => setPaymentMethod('card')}
+                          className="mr-3"
+                        />
+                        <div className="flex-1">
+                          <p className="font-semibold text-sm">Cartão de Crédito</p>
+                          <p className="text-xs text-muted-foreground">Parcelado em até 12x</p>
+                        </div>
+                      </label>
+                    </div>
                   </div>
 
                   <Button 
