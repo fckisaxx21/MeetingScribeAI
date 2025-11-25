@@ -45,6 +45,7 @@ export const mockProducts: Product[] = [
     price: "45.90",
     category: "characters",
     image: stitchMug1,
+    images: [stitchMug1, stitchMug2],
   },
   {
     id: "2",
@@ -53,6 +54,7 @@ export const mockProducts: Product[] = [
     price: "45.90",
     category: "relationships",
     image: loveMug1,
+    images: [loveMug1, stitchMug2, stitchMug1],
   },
   {
     id: "3",
@@ -61,6 +63,7 @@ export const mockProducts: Product[] = [
     price: "42.90",
     category: "celebrations",
     image: birthdayMug2,
+    images: [birthdayMug2, birthdayMug1, stitchMug1],
   },
   {
     id: "4",
@@ -69,6 +72,7 @@ export const mockProducts: Product[] = [
     price: "47.90",
     category: "football",
     image: footballMug1,
+    images: [footballMug1, footballMug2, stitchMug1],
   },
   {
     id: "5",
@@ -77,6 +81,7 @@ export const mockProducts: Product[] = [
     price: "45.90",
     category: "relationships",
     image: stitchMug2,
+    images: [stitchMug2, loveMug1, stitchMug1],
   },
   {
     id: "6",
@@ -85,6 +90,7 @@ export const mockProducts: Product[] = [
     price: "47.90",
     category: "football",
     image: footballMug2,
+    images: [footballMug2, footballMug1, stitchMug1],
   },
   {
     id: "7",
@@ -93,6 +99,7 @@ export const mockProducts: Product[] = [
     price: "42.90",
     category: "celebrations",
     image: birthdayMug1,
+    images: [birthdayMug1, birthdayMug2, loveMug1],
   },
   {
     id: "8",
@@ -101,5 +108,6 @@ export const mockProducts: Product[] = [
     price: "45.90",
     category: "characters",
     image: stitchMug1,
+    images: [stitchMug1, stitchMug2, birthdayMug1],
   },
 ];

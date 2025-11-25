@@ -36,6 +36,7 @@ export const products = pgTable("products", {
   price: decimal("price", { precision: 10, scale: 2 }).notNull(),
   category: text("category").notNull(),
   image: text("image").notNull(),
+  images: text("images").array().default(sql`ARRAY[]::text[]`),
 });
 
 export const insertProductSchema = createInsertSchema(products).omit({

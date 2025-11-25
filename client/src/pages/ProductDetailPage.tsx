@@ -3,6 +3,7 @@ import { useRoute, Link } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProductGrid from "@/components/ProductGrid";
+import ImageGallery from "@/components/ImageGallery";
 import { mockProducts } from "@/lib/mockData";
 import { Button } from "@/components/ui/button";
 import { ShoppingCart, Minus, Plus } from "lucide-react";
@@ -46,12 +47,10 @@ export default function ProductDetailPage() {
       <main className="flex-1">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-12">
-            <div className="aspect-square bg-muted rounded-lg overflow-hidden">
-              <img
-                src={product.image}
-                alt={product.name}
-                className="w-full h-full object-cover"
-                data-testid="img-product-detail"
+            <div>
+              <ImageGallery 
+                images={product.images && product.images.length > 0 ? product.images : [product.image]} 
+                altText={product.name}
               />
             </div>
 
