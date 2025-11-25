@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import { GoogleLogin } from "@react-oauth/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -73,18 +74,50 @@ export default function LoginPage() {
     handleReset();
   };
 
-  const handleGoogleLogin = async () => {
+  const handleGoogleSuccess = async (credentialResponse: any) => {
     setIsLoading(true);
     try {
-      window.location.href = `/api/google-login?redirect=${window.location.origin}`;
+      const response = await fetch("/api/auth/google", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: credentialResponse.credential }),
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || "Erro ao fazer login com Google");
+      }
+
+      const data = await response.json();
+      localStorage.setItem("user", JSON.stringify(data));
+
+      toast({
+        title: "Sucesso",
+        description: "Login realizado com Google!",
+      });
+
+      if (data.isAdmin) {
+        setLocation("/admin");
+      } else {
+        setLocation("/");
+      }
     } catch (error: any) {
       toast({
         title: "Erro",
-        description: "Falha ao fazer login com Google",
+        description: error.message,
         variant: "destructive",
       });
+    } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleGoogleError = () => {
+    toast({
+      title: "Erro",
+      description: "Falha ao fazer login com Google",
+      variant: "destructive",
+    });
   };
 
   return (
@@ -164,16 +197,13 @@ export default function LoginPage() {
                   </div>
                 </div>
 
-                <Button
-                  type="button"
-                  onClick={handleGoogleLogin}
-                  disabled={isLoading}
-                  variant="outline"
-                  className="w-full"
-                  data-testid="button-google-login"
-                >
-                  {isLoading ? "Conectando..." : "Login com Google"}
-                </Button>
+                <div className="flex justify-center" data-testid="google-login-container">
+                  <GoogleLogin
+                    onSuccess={handleGoogleSuccess}
+                    onError={handleGoogleError}
+                    text={isRegistering ? "signup_with" : "signin_with"}
+                  />
+                </div>
               </div>
 
               <div className="p-4 bg-secondary/30 rounded-lg text-center text-sm">
