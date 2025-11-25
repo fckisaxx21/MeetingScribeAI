@@ -37,10 +37,21 @@ export class MercadoPagoService {
       },
       external_reference: `order-${Date.now()}`,
       auto_return: 'approved' as const,
+      notification_url: `${successUrl.split('/sucesso')[0]}/api/mercadopago/webhook`,
     };
 
-    const response = await preference.create({ body: preferenceData });
-    return response;
+    try {
+      const response = await preference.create({ body: preferenceData });
+      return response;
+    } catch (error: any) {
+      console.error("Mercado Pago Preference Error:", {
+        message: error.message,
+        code: error.code,
+        status: error.status,
+        details: error,
+      });
+      throw new Error(`Mercado Pago error: ${error.message || 'Failed to create preference'}`);
+    }
   }
 }
 
