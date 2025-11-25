@@ -89,7 +89,14 @@ export async function registerRoutes(app: Express) {
         console.error("Email error (non-blocking):", err.message);
       });
 
-      const responseData = { url: preference.init_point };
+      const responseData: any = { url: preference.init_point };
+      
+      // Se for PIX, tenta extrair dados adicionais
+      if (paymentMethod === 'pix' && preference.point_of_interaction) {
+        // Mercado Pago pode retornar dados adicionais
+        responseData.pix = preference.point_of_interaction.transaction_data?.qr_code_base64 || '';
+      }
+      
       console.log("Sending response:", responseData);
       res.json(responseData);
     } catch (error: any) {

@@ -83,7 +83,15 @@ export default function CartPage() {
       }
 
       console.log("Redirecting to:", data.url);
-      window.location.href = data.url;
+      
+      // Se for PIX, mostra página com QR code
+      if (paymentMethod === 'pix') {
+        const pixCode = data.pix ? encodeURIComponent(data.pix) : '';
+        window.location.href = `/pix?url=${encodeURIComponent(data.url)}&pix=${pixCode}`;
+      } else {
+        // Se for card, vai direto pro Stripe
+        window.location.href = data.url;
+      }
     } catch (error: any) {
       console.error("Checkout error:", error);
       toast({

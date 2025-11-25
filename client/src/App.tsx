@@ -14,6 +14,7 @@ import ContactPage from "@/pages/ContactPage";
 import SuccessPage from "@/pages/SuccessPage";
 import LoginPage from "@/pages/LoginPage";
 import AdminPage from "@/pages/AdminPage";
+import PixPage from "@/pages/PixPage";
 
 function Router() {
   return (
@@ -25,6 +26,7 @@ function Router() {
       <Route path="/sobre" component={AboutPage} />
       <Route path="/contato" component={ContactPage} />
       <Route path="/sucesso" component={SuccessPage} />
+      <Route path="/pix" component={PixPage} />
       <Route path="/login" component={LoginPage} />
       <Route path="/admin" component={AdminPage} />
       <Route component={NotFound} />
