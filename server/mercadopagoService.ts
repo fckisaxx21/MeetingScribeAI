@@ -36,7 +36,6 @@ export class MercadoPagoService {
         pending: cancelUrl,
       },
       external_reference: `order-${Date.now()}`,
-      auto_return: 'approved' as const,
       notification_url: `${successUrl.split('/sucesso')[0]}/api/mercadopago/webhook`,
     };
 
