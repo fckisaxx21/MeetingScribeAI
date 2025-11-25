@@ -14,11 +14,11 @@ export function getMercadoPagoClient() {
 }
 
 export class MercadoPagoService {
-  async createPreference(items: any[], buyerEmail: string, successUrl: string, cancelUrl: string) {
+  async createPreference(items: any[], buyerEmail: string, successUrl: string, cancelUrl: string, paymentMethod?: string) {
     const client = getMercadoPagoClient();
     const preference = new Preference(client);
 
-    const preferenceData = {
+    const preferenceData: any = {
       items: items.map((item) => ({
         id: item.name,
         title: item.name,
@@ -39,6 +39,21 @@ export class MercadoPagoService {
       auto_return: 'approved' as const,
       notification_url: `${successUrl.split('/sucesso')[0]}/api/mercadopago/webhook`,
     };
+
+    // Force PIX payment method if requested
+    if (paymentMethod === 'pix') {
+      preferenceData.payment_methods = {
+        excluded_payment_methods: [
+          { id: 'ticket' },
+          { id: 'atm' },
+          { id: 'prepaid_card' },
+          { id: 'account_money' },
+          { id: 'credit_card' },
+          { id: 'debit_card' },
+        ],
+      };
+      preferenceData.payment_method_id = 'pix';
+    }
 
     try {
       const response = await preference.create({ body: preferenceData });

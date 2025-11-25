@@ -74,8 +74,9 @@ export async function registerRoutes(app: Express) {
 
       const successUrl = `${req.protocol}://${req.get('host')}/sucesso`;
       const cancelUrl = `${req.protocol}://${req.get('host')}/carrinho`;
+      const paymentMethod = req.body.paymentMethod || 'pix';
 
-      const preference = await mercadopagoService.createPreference(items, buyerEmail, successUrl, cancelUrl);
+      const preference = await mercadopagoService.createPreference(items, buyerEmail, successUrl, cancelUrl, paymentMethod);
 
       // Send confirmation email to buyer
       const total = items.reduce((sum: number, item: any) => sum + parseFloat(item.price) * item.quantity, 0);

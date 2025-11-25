@@ -16,6 +16,7 @@ export default function CartPage() {
     { product: mockProducts[1], quantity: 1 },
   ]);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<'pix' | 'card'>('pix');
   const { toast } = useToast();
 
   const updateQuantity = (productId: string, delta: number) => {
@@ -60,6 +61,7 @@ export default function CartPage() {
             quantity: item.quantity,
           })),
           buyerEmail,
+          paymentMethod,
         }),
       });
 
@@ -193,6 +195,40 @@ export default function CartPage() {
                       <span className="font-heading font-bold text-xl text-primary" data-testid="text-total">
                         R$ {subtotal.toFixed(2)}
                       </span>
+                    </div>
+                  </div>
+
+                  <div className="mb-6 space-y-3">
+                    <p className="text-sm font-semibold text-foreground">Método de Pagamento</p>
+                    <div className="space-y-2">
+                      <label className="flex items-center p-3 border rounded-lg cursor-pointer hover-elevate" data-testid="payment-pix-option">
+                        <input
+                          type="radio"
+                          name="payment"
+                          value="pix"
+                          checked={paymentMethod === 'pix'}
+                          onChange={() => setPaymentMethod('pix')}
+                          className="mr-3"
+                        />
+                        <div className="flex-1">
+                          <p className="font-semibold text-sm">PIX</p>
+                          <p className="text-xs text-muted-foreground">Pagamento instantâneo</p>
+                        </div>
+                      </label>
+                      <label className="flex items-center p-3 border rounded-lg cursor-pointer hover-elevate" data-testid="payment-card-option">
+                        <input
+                          type="radio"
+                          name="payment"
+                          value="card"
+                          checked={paymentMethod === 'card'}
+                          onChange={() => setPaymentMethod('card')}
+                          className="mr-3"
+                        />
+                        <div className="flex-1">
+                          <p className="font-semibold text-sm">Cartão de Crédito</p>
+                          <p className="text-xs text-muted-foreground">Parcelado em até 12x</p>
+                        </div>
+                      </label>
                     </div>
                   </div>
 
