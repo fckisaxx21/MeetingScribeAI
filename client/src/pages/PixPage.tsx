@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Copy, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import pixQrCode from "@assets/WhatsApp Image 2025-11-25 at 11.51.25 AM_1764082324148.jpeg";
 
 export default function PixPage() {
   const [location] = useLocation();
@@ -60,9 +61,7 @@ export default function PixPage() {
                 <div className="flex justify-center">
                   <div className="bg-white p-4 rounded-lg border-2 border-primary">
                     <img
-                      src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(
-                        pixUrl
-                      )}`}
+                      src={pixQrCode}
                       alt="QR Code PIX"
                       className="w-64 h-64"
                       data-testid="img-pix-qrcode"
