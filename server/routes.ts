@@ -78,11 +78,20 @@ export async function registerRoutes(app: Express) {
 
       const preference = await mercadopagoService.createPreference(items, buyerEmail, successUrl, cancelUrl, paymentMethod);
 
-      // Send confirmation email to buyer
-      const total = items.reduce((sum: number, item: any) => sum + parseFloat(item.price) * item.quantity, 0);
-      await emailService.sendOrderConfirmation(buyerEmail, { items, total });
+      console.log("MP Preference Response:", {
+        init_point: preference.init_point,
+        id: preference.id,
+      });
 
-      res.json({ url: preference.init_point });
+      // Send confirmation email to buyer (non-blocking)
+      const total = items.reduce((sum: number, item: any) => sum + parseFloat(item.price) * item.quantity, 0);
+      emailService.sendOrderConfirmation(buyerEmail, { items, total }).catch((err) => {
+        console.error("Email error (non-blocking):", err.message);
+      });
+
+      const responseData = { url: preference.init_point };
+      console.log("Sending response:", responseData);
+      res.json(responseData);
     } catch (error: any) {
       console.error("Mercado Pago error:", error);
       res.status(500).json({ error: error.message });

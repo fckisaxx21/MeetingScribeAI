@@ -71,15 +71,18 @@ export default function CartPage() {
       }
 
       const data = await response.json();
+      console.log("Checkout response data:", data);
       
       if (data.error) {
         throw new Error(data.error);
       }
 
       if (!data.url) {
+        console.error("No URL in response:", data);
         throw new Error("URL de checkout não recebida");
       }
 
+      console.log("Redirecting to:", data.url);
       window.location.href = data.url;
     } catch (error: any) {
       console.error("Checkout error:", error);
